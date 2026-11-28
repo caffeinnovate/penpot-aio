@@ -72,7 +72,7 @@ The wrapper still defaults to the internal bundled services so new Unraid users 
 
 ## Publishing and Releases
 
-- Fork releases use the upstream version plus an AIO revision, such as `v2.19.3-aio.1`.
+- Fork releases use the upstream version plus an AIO revision, such as `v2.19.5-aio.1`.
 - **Publish Penpot AIO to GHCR** publishes test builds from `main` as `sha-<commit>`.
 - **Release Penpot AIO** adds a version tag to the tested image and publishes the matching GitHub Release. It can also advance the `latest` tag used by the Unraid template.
 

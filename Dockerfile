@@ -2,11 +2,11 @@
 # checkov:skip=CKV_DOCKER_3: s6-overlay requires root init so bundled services can prepare state before each service drops privileges
 # checkov:skip=CKV_DOCKER_8: s6-overlay entrypoint must start as root so cont-init can initialize persistent state
 
-ARG PENPOT_VERSION=2.19.3
-ARG PENPOT_FRONTEND_DIGEST=sha256:d22ce9f6f4859adbc726f45965da0d4b083817b0c13ca4a49aa3e927901cccb9
-ARG PENPOT_BACKEND_DIGEST=sha256:31ebb4dabd104c2ed3ae736dcf5a6043a0660ddaac7bcd8501c28036fb4b578c
-ARG PENPOT_EXPORTER_DIGEST=sha256:1705d70e79f3530b3cee65d0cdbee3c5f44f26d62f5ad43bac7945dce4c7b653
-ARG PENPOT_MCP_DIGEST=sha256:01ee7620262379c337a9f77e3149d860330d261ffc640d89af60dc8bd45aef94
+ARG PENPOT_VERSION=2.19.5
+ARG PENPOT_FRONTEND_DIGEST=sha256:5b7ad570f137162b0c4cae300e42a376c15e05cb6ec89404f67e43a0996d0107
+ARG PENPOT_BACKEND_DIGEST=sha256:6bb018a295812ed1a7f0b996079187a72c314feeab1aa7ea65b5b0dc35aad341
+ARG PENPOT_EXPORTER_DIGEST=sha256:30eb19b6d86daa9f36fbfcbf3284835ae9da9cbe03ca2eab472bd1b8a6054e95
+ARG PENPOT_MCP_DIGEST=sha256:ae43eb4069aa198511827761293c94854a11cd098afe5c090aac369209b159dd
 ARG MAILPIT_VERSION=v1.34.0
 ARG MAILPIT_IMAGE_DIGEST=sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
 
@@ -55,6 +55,13 @@ RUN find /etc/apt -type f \( -name '*.list' -o -name '*.sources' \) -exec sed -i
       woff-tools="$(apt-cache madison woff-tools | awk 'NR==1 {print $3}')" \
       woff2="$(apt-cache madison woff2 | awk 'NR==1 {print $3}')" \
       xz-utils="$(apt-cache madison xz-utils | awk 'NR==1 {print $3}')" && \
+    # Hardened-image packages may omit service accounts normally created by Debian.
+    if ! id -u postgres >/dev/null 2>&1; then \
+      useradd --system --user-group --home-dir /var/lib/postgresql --shell /usr/sbin/nologin postgres; \
+    fi && \
+    if ! id -u redis >/dev/null 2>&1; then \
+      useradd --system --user-group --home-dir /var/lib/redis --shell /usr/sbin/nologin redis; \
+    fi && \
     useradd --system --home-dir /var/lib/mailpit --create-home --shell /usr/sbin/nologin mailpit && \
     mkdir -p /appdata/config /appdata/assets /appdata/logs /appdata/mailpit /appdata/postgres /appdata/redis /run/penpot-aio /run/postgresql /etc/nginx/overrides/http.d && \
     chown -R penpot:penpot /appdata/assets /appdata/logs && \
@@ -112,6 +119,8 @@ EXPOSE 8080 8025 4401 4402
 ENV LANG=C.UTF-8
 ENV LC_ALL=C.UTF-8
 ENV JAVA_HOME=/opt/jre
+# Hardened PostgreSQL packages do not install the usual /usr/bin client wrappers.
+ENV PATH="/usr/lib/postgresql/${INTERNAL_POSTGRESQL_MAJOR}/bin:${PATH}"
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/penpot/browsers
 ENV S6_CMD_WAIT_FOR_SERVICES_MAXTIME=420000
 ENV S6_BEHAVIOUR_IF_STAGE2_FAILS=2

@@ -2838,16 +2838,16 @@
     }
   ],
   "sources": {
-    "backend_config": "https://raw.githubusercontent.com/penpot/penpot/2.19.3/backend/src/app/config.clj",
-    "compose": "https://raw.githubusercontent.com/penpot/penpot/2.19.3/docker/images/docker-compose.yaml",
+    "backend_config": "https://raw.githubusercontent.com/penpot/penpot/2.19.5/backend/src/app/config.clj",
+    "compose": "https://raw.githubusercontent.com/penpot/penpot/2.19.5/docker/images/docker-compose.yaml",
     "docs_config": "https://help.penpot.app/technical-guide/configuration/",
-    "flags": "https://raw.githubusercontent.com/penpot/penpot/2.19.3/common/src/app/common/flags.cljc",
-    "frontend_entrypoint": "https://raw.githubusercontent.com/penpot/penpot/2.19.3/docker/images/files/nginx-entrypoint.sh",
-    "mcp_tree": "https://api.github.com/repos/penpot/penpot/git/trees/2.19.3?recursive=1"
+    "flags": "https://raw.githubusercontent.com/penpot/penpot/2.19.5/common/src/app/common/flags.cljc",
+    "frontend_entrypoint": "https://raw.githubusercontent.com/penpot/penpot/2.19.5/docker/images/files/nginx-entrypoint.sh",
+    "mcp_tree": "https://api.github.com/repos/penpot/penpot/git/trees/2.19.5?recursive=1"
   },
   "upstream": {
-    "release": "https://github.com/penpot/penpot/releases/tag/2.19.3",
+    "release": "https://github.com/penpot/penpot/releases/tag/2.19.5",
     "repo": "penpot/penpot",
-    "version": "2.19.3"
+    "version": "2.19.5"
   }
 }
