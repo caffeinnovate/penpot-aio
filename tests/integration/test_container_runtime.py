@@ -149,6 +149,28 @@ def test_explicit_secret_overrides_skip_generated_values(
             assert f"{key}=" not in generated  # nosec B101
 
 
+def test_secret_key_file_replaces_generated_secret(
+    runtime: DockerRuntime,
+) -> None:
+    key_file = "/appdata/config/secret-key"
+    with runtime.container(
+        env_overrides={
+            "PENPOT_PUBLIC_URI": "http://127.0.0.1:9001",
+            "PENPOT_SECRET_KEY_FILE": key_file,
+        },
+        preseed_appdata=[
+            (
+                "install -d -m 711 /appdata/config && "
+                f"printf '%s' 'key-from-file' > {key_file} && chmod 644 {key_file}"
+            )
+        ],
+    ) as container:
+        container.wait_for_http(path="/readyz")
+        runtime_env = container.read_text("/run/penpot-aio/runtime.env")
+        assert f"export PENPOT_SECRET_KEY_FILE={key_file}" in runtime_env  # nosec B101
+        assert "export PENPOT_SECRET_KEY=" not in runtime_env  # nosec B101
+
+
 def test_extra_env_file_overrides_generated_runtime_defaults(
     runtime: DockerRuntime,
 ) -> None:

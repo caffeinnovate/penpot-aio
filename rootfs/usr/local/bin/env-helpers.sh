@@ -348,6 +348,12 @@ configure_runtime_env() {
 
 	load_extra_env
 
+	# Penpot ignores PENPOT_SECRET_KEY_FILE while PENPOT_SECRET_KEY is set, so
+	# drop the generated key when a key file is configured. Explicit keys win.
+	if [[ -n ${PENPOT_SECRET_KEY_FILE-} && ${PENPOT_SECRET_KEY-} == "$(generated_value PENPOT_SECRET_KEY || true)" ]]; then
+		unset PENPOT_SECRET_KEY
+	fi
+
 	# The AIO has no Admin Console service. Preserve the remaining flag order.
 	local flag
 	local -a flags effective_flags=()
