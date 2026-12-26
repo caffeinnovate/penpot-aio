@@ -51,7 +51,7 @@ NON_SECRET_TARGETS = {
 }
 
 ENUM_OVERRIDES = {
-    "PENPOT_FILE_DATA_BACKEND": ("legacy-db", "db", "storage"),
+    "PENPOT_FILE_DATA_BACKEND": ("db", "storage"),
     "PENPOT_OBJECTS_STORAGE_BACKEND": ("fs", "s3"),
     "PENPOT_ASSETS_STORAGE_BACKEND": ("fs", "s3"),
     "PENPOT_OIDC_USER_INFO_SOURCE": ("auto", "userinfo", "token"),
@@ -88,7 +88,7 @@ CURATED_DEFAULTS = {
     "PENPOT_REDIS_URI": "",
     "PENPOT_OBJECTS_STORAGE_BACKEND": "fs|s3",
     "PENPOT_OBJECTS_STORAGE_FS_DIRECTORY": "/appdata/assets",
-    "PENPOT_FILE_DATA_BACKEND": "storage|legacy-db|db",
+    "PENPOT_FILE_DATA_BACKEND": "storage|db",
     "PENPOT_SMTP_HOST": "",
     "PENPOT_SMTP_PORT": "",
     "PENPOT_SMTP_USERNAME": "",

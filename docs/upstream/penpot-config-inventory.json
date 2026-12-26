@@ -35,7 +35,19 @@
       "kind": "string",
       "name": "PENPOT_ADMIN_CONSOLE_SHARED_KEY",
       "sources": [
-        "backend_config"
+        "backend_config",
+        "docs_config"
+      ]
+    },
+    {
+      "config_key": "admin-console-shared-key-file",
+      "default": "",
+      "enum": [],
+      "kind": "string",
+      "name": "PENPOT_ADMIN_CONSOLE_SHARED_KEY_FILE",
+      "sources": [
+        "backend_config",
+        "docs_config"
       ]
     },
     {
@@ -89,16 +101,6 @@
       "sources": [
         "backend_config",
         "docs_config"
-      ]
-    },
-    {
-      "config_key": "audit-log-archive-uri",
-      "default": "",
-      "enum": [],
-      "kind": "string",
-      "name": "PENPOT_AUDIT_LOG_ARCHIVE_URI",
-      "sources": [
-        "backend_config"
       ]
     },
     {
@@ -182,7 +184,8 @@
       "kind": "integer",
       "name": "PENPOT_BINFILE_IMPORT_MAX_BINARY_ENTRY_SIZE",
       "sources": [
-        "backend_config"
+        "backend_config",
+        "docs_config"
       ]
     },
     {
@@ -192,7 +195,8 @@
       "kind": "integer",
       "name": "PENPOT_BINFILE_IMPORT_MAX_TEXT_ENTRY_SIZE",
       "sources": [
-        "backend_config"
+        "backend_config",
+        "docs_config"
       ]
     },
     {
@@ -202,7 +206,8 @@
       "kind": "integer",
       "name": "PENPOT_BINFILE_IMPORT_MAX_TEXT_TOTAL_SIZE",
       "sources": [
-        "backend_config"
+        "backend_config",
+        "docs_config"
       ]
     },
     {
@@ -212,7 +217,8 @@
       "kind": "integer",
       "name": "PENPOT_BINFILE_IMPORT_MAX_ZIP_ENTRIES",
       "sources": [
-        "backend_config"
+        "backend_config",
+        "docs_config"
       ]
     },
     {
@@ -374,6 +380,39 @@
       ]
     },
     {
+      "config_key": "database-prepared-statement-cache-queries",
+      "default": "",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_DATABASE_PREPARED_STATEMENT_CACHE_QUERIES",
+      "sources": [
+        "backend_config",
+        "docs_config"
+      ]
+    },
+    {
+      "config_key": "database-prepared-statement-cache-size",
+      "default": "",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_DATABASE_PREPARED_STATEMENT_CACHE_SIZE",
+      "sources": [
+        "backend_config",
+        "docs_config"
+      ]
+    },
+    {
+      "config_key": "database-prepared-statement-cache-threshold",
+      "default": "",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_DATABASE_PREPARED_STATEMENT_CACHE_THRESHOLD",
+      "sources": [
+        "backend_config",
+        "docs_config"
+      ]
+    },
+    {
       "config_key": "database-readonly",
       "default": "",
       "enum": [],
@@ -523,7 +562,19 @@
       "kind": "string",
       "name": "PENPOT_EXPORTER_SHARED_KEY",
       "sources": [
-        "backend_config"
+        "backend_config",
+        "docs_config"
+      ]
+    },
+    {
+      "config_key": "exporter-shared-key-file",
+      "default": "",
+      "enum": [],
+      "kind": "string",
+      "name": "PENPOT_EXPORTER_SHARED_KEY_FILE",
+      "sources": [
+        "backend_config",
+        "docs_config"
       ]
     },
     {
@@ -939,6 +990,46 @@
       ]
     },
     {
+      "config_key": "jobs-lease",
+      "default": "",
+      "enum": [],
+      "kind": "duration",
+      "name": "PENPOT_JOBS_LEASE",
+      "sources": [
+        "backend_config"
+      ]
+    },
+    {
+      "config_key": "jobs-request-timeout",
+      "default": "",
+      "enum": [],
+      "kind": "duration",
+      "name": "PENPOT_JOBS_REQUEST_TIMEOUT",
+      "sources": [
+        "backend_config"
+      ]
+    },
+    {
+      "config_key": "jobs-retention",
+      "default": "",
+      "enum": [],
+      "kind": "duration",
+      "name": "PENPOT_JOBS_RETENTION",
+      "sources": [
+        "backend_config"
+      ]
+    },
+    {
+      "config_key": "jobs-user-ttl",
+      "default": "",
+      "enum": [],
+      "kind": "duration",
+      "name": "PENPOT_JOBS_USER_TTL",
+      "sources": [
+        "backend_config"
+      ]
+    },
+    {
       "config_key": "ldap-attrs-email",
       "default": "mail",
       "enum": [],
@@ -1140,6 +1231,35 @@
       "default": "",
       "enum": [],
       "kind": "string",
+      "name": "PENPOT_MCP_ALLOWED_HOSTS",
+      "sources": [
+        "mcp"
+      ]
+    },
+    {
+      "default": "",
+      "enum": [],
+      "kind": "string",
+      "name": "PENPOT_MCP_AUTH_URI",
+      "sources": [
+        "docs_config",
+        "mcp"
+      ]
+    },
+    {
+      "default": "",
+      "enum": [],
+      "kind": "string",
+      "name": "PENPOT_MCP_BACKEND_URI",
+      "sources": [
+        "docs_config",
+        "mcp"
+      ]
+    },
+    {
+      "default": "",
+      "enum": [],
+      "kind": "string",
       "name": "PENPOT_MCP_DEVENV",
       "sources": [
         "mcp"
@@ -1152,6 +1272,17 @@
       "name": "PENPOT_MCP_EXPORT_SHAPE_MAX_PARALLEL_REQUESTS",
       "sources": [
         "mcp"
+      ]
+    },
+    {
+      "config_key": "mcp-feedback-email",
+      "default": "",
+      "enum": [],
+      "kind": "string",
+      "name": "PENPOT_MCP_FEEDBACK_EMAIL",
+      "sources": [
+        "backend_config",
+        "docs_config"
       ]
     },
     {
@@ -1168,6 +1299,15 @@
       "enum": [],
       "kind": "string",
       "name": "PENPOT_MCP_LOG_LEVEL",
+      "sources": [
+        "mcp"
+      ]
+    },
+    {
+      "default": "",
+      "enum": [],
+      "kind": "string",
+      "name": "PENPOT_MCP_MAX_BODY_SIZE",
       "sources": [
         "mcp"
       ]
@@ -1320,7 +1460,19 @@
       "kind": "string",
       "name": "PENPOT_MEDIA_PROCESSOR_SHARED_KEY",
       "sources": [
-        "backend_config"
+        "backend_config",
+        "docs_config"
+      ]
+    },
+    {
+      "config_key": "media-processor-shared-key-file",
+      "default": "",
+      "enum": [],
+      "kind": "string",
+      "name": "PENPOT_MEDIA_PROCESSOR_SHARED_KEY_FILE",
+      "sources": [
+        "backend_config",
+        "docs_config"
       ]
     },
     {
@@ -1349,6 +1501,28 @@
       "enum": [],
       "kind": "string",
       "name": "PENPOT_NEXUS_SHARED_KEY",
+      "sources": [
+        "backend_config",
+        "docs_config"
+      ]
+    },
+    {
+      "config_key": "nexus-shared-key-file",
+      "default": "",
+      "enum": [],
+      "kind": "string",
+      "name": "PENPOT_NEXUS_SHARED_KEY_FILE",
+      "sources": [
+        "backend_config",
+        "docs_config"
+      ]
+    },
+    {
+      "config_key": "nexus-uri",
+      "default": "",
+      "enum": [],
+      "kind": "uri",
+      "name": "PENPOT_NEXUS_URI",
       "sources": [
         "backend_config"
       ]
@@ -1667,6 +1841,24 @@
       ]
     },
     {
+      "default": "",
+      "enum": [],
+      "kind": "string",
+      "name": "PENPOT_PUBLIC_PATH",
+      "sources": [
+        "frontend_entrypoint"
+      ]
+    },
+    {
+      "default": "",
+      "enum": [],
+      "kind": "string",
+      "name": "PENPOT_PUBLIC_PATH_DIRECTIVES",
+      "sources": [
+        "frontend_entrypoint"
+      ]
+    },
+    {
       "config_key": "public-uri",
       "default": "http://localhost:3449",
       "enum": [],
@@ -1710,6 +1902,16 @@
       ]
     },
     {
+      "config_key": "quotes-export-jobs-per-profile",
+      "default": "10",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_QUOTES_EXPORT_JOBS_PER_PROFILE",
+      "sources": [
+        "backend_config"
+      ]
+    },
+    {
       "config_key": "quotes-files-per-project",
       "default": "",
       "enum": [],
@@ -1735,6 +1937,16 @@
       "enum": [],
       "kind": "integer",
       "name": "PENPOT_QUOTES_FONT_VARIANTS_PER_TEAM",
+      "sources": [
+        "backend_config"
+      ]
+    },
+    {
+      "config_key": "quotes-import-jobs-per-profile",
+      "default": "10",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_QUOTES_IMPORT_JOBS_PER_PROFILE",
       "sources": [
         "backend_config"
       ]
@@ -1836,7 +2048,8 @@
       "kind": "integer",
       "name": "PENPOT_QUOTES_UPLOAD_CHUNKS_PER_SESSION",
       "sources": [
-        "backend_config"
+        "backend_config",
+        "docs_config"
       ]
     },
     {
@@ -1901,6 +2114,17 @@
       "sources": [
         "backend_config",
         "compose",
+        "docs_config"
+      ]
+    },
+    {
+      "config_key": "secret-key-file",
+      "default": "",
+      "enum": [],
+      "kind": "string",
+      "name": "PENPOT_SECRET_KEY_FILE",
+      "sources": [
+        "backend_config",
         "docs_config"
       ]
     },
@@ -2171,6 +2395,26 @@
       ]
     },
     {
+      "config_key": "worker-binfile-parallelism",
+      "default": "",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_WORKER_BINFILE_PARALLELISM",
+      "sources": [
+        "backend_config"
+      ]
+    },
+    {
+      "config_key": "worker-cron-parallelism",
+      "default": "",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_WORKER_CRON_PARALLELISM",
+      "sources": [
+        "backend_config"
+      ]
+    },
+    {
       "config_key": "worker-default-parallelism",
       "default": "",
       "enum": [],
@@ -2221,21 +2465,7 @@
       ]
     },
     {
-      "default_state": "upstream-default",
-      "name": "audit-log",
-      "sources": [
-        "flags"
-      ]
-    },
-    {
-      "default_state": "upstream-default",
-      "name": "audit-log-archive",
-      "sources": [
-        "flags"
-      ]
-    },
-    {
-      "default_state": "upstream-default",
+      "default_state": "enabled",
       "name": "audit-log-gc",
       "sources": [
         "flags"
@@ -2334,6 +2564,13 @@
     },
     {
       "default_state": "upstream-default",
+      "name": "debug-save-faults",
+      "sources": [
+        "flags"
+      ]
+    },
+    {
+      "default_state": "upstream-default",
       "name": "demo-users",
       "sources": [
         "flags"
@@ -2405,6 +2642,20 @@
     {
       "default_state": "enabled",
       "name": "feature-render-wasm",
+      "sources": [
+        "flags"
+      ]
+    },
+    {
+      "default_state": "enabled",
+      "name": "feature-text-editor-wasm-html-paste",
+      "sources": [
+        "flags"
+      ]
+    },
+    {
+      "default_state": "upstream-default",
+      "name": "file-change-retention",
       "sources": [
         "flags"
       ]
@@ -2538,6 +2789,13 @@
     {
       "default_state": "upstream-default",
       "name": "mcp",
+      "sources": [
+        "flags"
+      ]
+    },
+    {
+      "default_state": "upstream-default",
+      "name": "nexus",
       "sources": [
         "flags"
       ]
@@ -2838,16 +3096,16 @@
     }
   ],
   "sources": {
-    "backend_config": "https://raw.githubusercontent.com/penpot/penpot/2.19.5/backend/src/app/config.clj",
-    "compose": "https://raw.githubusercontent.com/penpot/penpot/2.19.5/docker/images/docker-compose.yaml",
+    "backend_config": "https://raw.githubusercontent.com/penpot/penpot/2.20.0/backend/src/app/config.clj",
+    "compose": "https://raw.githubusercontent.com/penpot/penpot/2.20.0/docker/images/docker-compose.yaml",
     "docs_config": "https://help.penpot.app/technical-guide/configuration/",
-    "flags": "https://raw.githubusercontent.com/penpot/penpot/2.19.5/common/src/app/common/flags.cljc",
-    "frontend_entrypoint": "https://raw.githubusercontent.com/penpot/penpot/2.19.5/docker/images/files/nginx-entrypoint.sh",
-    "mcp_tree": "https://api.github.com/repos/penpot/penpot/git/trees/2.19.5?recursive=1"
+    "flags": "https://raw.githubusercontent.com/penpot/penpot/2.20.0/common/src/app/common/flags.cljc",
+    "frontend_entrypoint": "https://raw.githubusercontent.com/penpot/penpot/2.20.0/docker/images/files/nginx-entrypoint.sh",
+    "mcp_tree": "https://api.github.com/repos/penpot/penpot/git/trees/2.20.0?recursive=1"
   },
   "upstream": {
-    "release": "https://github.com/penpot/penpot/releases/tag/2.19.5",
+    "release": "https://github.com/penpot/penpot/releases/tag/2.20.0",
     "repo": "penpot/penpot",
-    "version": "2.19.5"
+    "version": "2.20.0"
   }
 }
